@@ -2,117 +2,212 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Детектив ИИ</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Wave Detective</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        
         body {
-            margin: 0; overflow: hidden; background-color: #1a1a1a;
-            background-image: radial-gradient(circle, #333 1px, transparent 1px);
+            background-color: #06060f;
+            color: #f2f2f8;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Верхняя панель */
+        header {
+            padding: 15px 20px;
+            background: rgba(15, 14, 38, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            z-index: 100;
+        }
+        h1 { font-size: 20px; font-weight: 700; color: #a78bfa; }
+        .tabs { display: flex; gap: 10px; }
+        .tab {
+            padding: 8px 16px; border-radius: 20px; border: 1px solid #a78bfa;
+            background: transparent; color: #a78bfa; cursor: pointer; transition: 0.3s;
+        }
+        .tab.active { background: #a78bfa; color: #000; font-weight: bold; }
+
+        /* Контейнеры */
+        .container { display: none; flex: 1; overflow: hidden; }
+        .container.active { display: flex; }
+
+        /* --- ЧАТ --- */
+        #chat-container { flex-direction: column; }
+        #chat-box {
+            flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 15px;
+        }
+        .msg {
+            max-width: 80%; padding: 12px 16px; border-radius: 15px; line-height: 1.5;
+            animation: fadeIn 0.3s ease;
+        }
+        .msg.user { align-self: flex-end; background: rgba(139, 92, 246, 0.4); border-bottom-right-radius: 2px; }
+        .msg.ai { align-self: flex-start; background: rgba(30, 30, 60, 0.8); border-bottom-left-radius: 2px; }
+        .input-area { padding: 15px; background: rgba(15, 14, 38, 0.9); display: flex; gap: 10px; }
+        input {
+            flex: 1; padding: 12px 15px; border-radius: 25px; border: 1px solid #333;
+            background: rgba(0,0,0,0.5); color: #fff; outline: none; font-size: 16px;
+        }
+        button.send-btn {
+            padding: 0 20px; border-radius: 25px; background: #a78bfa; color: #000;
+            border: none; font-weight: bold; cursor: pointer; transition: 0.2s;
+        }
+        button.send-btn:active { transform: scale(0.95); }
+
+        /* --- ДЕТЕКТИВНАЯ ДОСКА --- */
+        #detective-container {
+            position: relative; background: #121212;
+            background-image: radial-gradient(circle, #2a2a2a 1px, transparent 1px);
             background-size: 20px 20px;
-            font-family: 'Courier New', Courier, monospace; color: #d4d4d4;
+            overflow: hidden;
         }
-
-        #web-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-        line { stroke: #555; stroke-width: 2; stroke-dasharray: 5, 5; }
-
+        #web-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
         .node {
-            position: absolute; width: 200px; background-color: #2b2b2b;
-            border: 1px solid #444; border-radius: 8px; padding: 15px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
-            cursor: grab; user-select: none; z-index: 10; transition: border-color 0.2s;
+            position: absolute; width: 180px; background: #1e1e1e; border: 1px solid #444;
+            border-radius: 8px; padding: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.8);
+            cursor: grab; z-index: 10; user-select: none;
         }
-        .node:active { cursor: grabbing; border-color: #d32f2f; }
         .node::before {
-            content: ''; position: absolute; top: -6px; left: 50%;
-            transform: translateX(-50%); width: 12px; height: 12px;
-            background-color: #d32f2f; border-radius: 50%; box-shadow: 0 0 10px #d32f2f;
+            content: ''; position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+            width: 12px; height: 12px; background: #3b82f6; border-radius: 50%; box-shadow: 0 0 10px #3b82f6;
         }
-        .node h3 { margin: 0 0 10px 0; font-size: 16px; color: #fff; border-bottom: 1px dashed #555; padding-bottom: 5px; }
-        .node p { margin: 0; font-size: 13px; color: #aaa; }
-
-        /* Панель управления */
+        .node h3 { font-size: 15px; color: #3b82f6; margin-bottom: 5px; }
+        .node p { font-size: 12px; color: #aaa; }
         .controls {
             position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
-            background: rgba(0,0,0,0.9); padding: 15px; border-radius: 8px;
-            display: flex; flex-direction: column; gap: 10px; z-index: 100;
-            border: 1px solid #d32f2f; width: 90%; max-width: 600px;
+            background: rgba(0,0,0,0.9); padding: 15px; border-radius: 8px; border: 1px solid #3b82f6;
+            display: flex; flex-direction: column; gap: 10px; z-index: 100; width: 90%; max-width: 500px;
         }
-        
-        .inputs-row { display: flex; gap: 10px; }
-        input {
-            background: #111; border: 1px solid #444; color: white;
-            padding: 8px; border-radius: 4px; font-family: inherit; width: 100%;
+        .controls input { border-color: #3b82f6; }
+        .controls button {
+            padding: 10px; background: #2563eb; color: #fff; border: none; border-radius: 5px;
+            font-weight: bold; cursor: pointer;
         }
-        button {
-            background: #d32f2f; color: white; border: none;
-            padding: 10px; border-radius: 4px; cursor: pointer; font-weight: bold;
+        .result-modal {
+            display: none; position: absolute; top: 20%; left: 50%; transform: translateX(-50%);
+            background: #111; border: 2px solid #3b82f6; padding: 20px; border-radius: 10px;
+            z-index: 1000; text-align: center; width: 80%; max-width: 400px;
         }
-        button:hover { background: #b71c1c; }
 
-        /* Окно с результатом */
-        #result-box {
-            display: none; position: absolute; top: 20%; left: 50%;
-            transform: translateX(-50%); background: #222; border: 2px solid #d32f2f;
-            padding: 20px; border-radius: 10px; z-index: 1000; width: 80%; max-width: 400px;
-            text-align: center; box-shadow: 0 0 50px rgba(211, 47, 47, 0.5);
-        }
-        #result-box h2 { color: #d32f2f; margin-top: 0; }
-        #result-box p { font-size: 16px; color: #fff; }
-        #result-box button { margin-top: 15px; width: 100%; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
 <body>
 
-    <svg id="web-container"></svg>
-    <div id="board"></div>
-
-    <div class="controls">
-        <div class="inputs-row">
-            <input type="text" id="nameInput" placeholder="Имя подозреваемого">
-            <input type="text" id="noteInput" placeholder="Улика (например: мокрые руки)">
-            <button onclick="addNode()">Добавить</button>
+    <header>
+        <h1>Wave</h1>
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('chat')">🤖 ИИ-Чат</button>
+            <button class="tab" onclick="switchTab('detective')">🕵️ Детектив</button>
         </div>
-        <div class="inputs-row">
-            <input type="text" id="crimeInput" placeholder="Что случилось? (например: мокрые руки)">
-            <button onclick="solveCrime()">Начать расследование</button>
+    </header>
+
+    <!-- ЧАТ -->
+    <div id="chat-container" class="container active">
+        <div id="chat-box">
+            <div class="msg ai">Привет! Я твой ИИ-ассистент. Чем могу помочь?</div>
+        </div>
+        <div class="input-area">
+            <input type="text" id="chat-input" placeholder="Напиши сообщение..." onkeypress="handleEnter(event)">
+            <button class="send-btn" onclick="sendMessage()">➤</button>
         </div>
     </div>
 
-    <!-- Окно с ответом -->
-    <div id="result-box">
-        <h2>Дело раскрыто!</h2>
-        <p id="result-text"></p>
-        <button onclick="document.getElementById('result-box').style.display='none'">Закрыть</button>
+    <!-- ДЕТЕКТИВ -->
+    <div id="detective-container" class="container">
+        <svg id="web-svg"></svg>
+        <div id="board"></div>
+        
+        <div class="controls">
+            <input type="text" id="node-name" placeholder="Имя подозреваемого">
+            <input type="text" id="node-note" placeholder="Улика (например: мокрые руки)">
+            <button onclick="addNode()">Добавить на доску</button>
+            <button onclick="solveCrime()" style="background: #1d4ed8;">Начать анализ</button>
+        </div>
+
+        <div class="result-modal" id="result-modal">
+            <h2 style="color:#3b82f6; margin-bottom: 10px;">Анализ ИИ</h2>
+            <p id="result-text" style="color: #fff; margin-bottom: 15px;"></p>
+            <button onclick="document.getElementById('result-modal').style.display='none'" style="padding: 8px 20px; background: #3b82f6; color: white; border: none; border-radius: 5px;">Закрыть</button>
+        </div>
     </div>
 
     <script>
+        // --- ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК ---
+        function switchTab(tab) {
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(tab + '-container').classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // --- ЛОГИКА ЧАТА (Pollinations AI) ---
+        async function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            addMessage(text, 'user');
+            input.value = '';
+
+            try {
+                // Отправляем запрос к бесплатному ИИ
+                const res = await fetch('https://text.pollinations.ai/' + encodeURIComponent(text));
+                const reply = await res.text();
+                addMessage(reply, 'ai');
+            } catch (e) {
+                addMessage('Ошибка соединения с ИИ. Проверь интернет.', 'ai');
+            }
+        }
+
+        function addMessage(text, sender) {
+            const box = document.getElementById('chat-box');
+            const msg = document.createElement('div');
+            msg.className = 'msg ' + sender;
+            msg.textContent = text;
+            box.appendChild(msg);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function handleEnter(e) {
+            if (e.key === 'Enter') sendMessage();
+        }
+
+        // --- ЛОГИКА ДЕТЕКТИВА ---
         const board = document.getElementById('board');
-        const svg = document.getElementById('web-container');
+        const svg = document.getElementById('web-svg');
         let nodes = [];
         let lines = [];
         let activeNode = null, offsetX = 0, offsetY = 0;
 
         function addNode() {
-            const name = document.getElementById('nameInput').value;
-            const note = document.getElementById('noteInput').value;
-
+            const name = document.getElementById('node-name').value;
+            const note = document.getElementById('node-note').value;
             if (!name) return;
 
             const node = document.createElement('div');
             node.className = 'node';
-            node.style.left = Math.random() * (window.innerWidth - 250) + 'px';
-            node.style.top = Math.random() * (window.innerHeight - 350) + 'px';
+            // Позиция по центру
+            node.style.left = (window.innerWidth / 2 - 90 + Math.random() * 50) + 'px';
+            node.style.top = (window.innerHeight / 2 - 100 + Math.random() * 50) + 'px';
             
-            // Сохраняем данные в атрибуты, чтобы ИИ мог их прочитать
             node.dataset.name = name;
-            node.dataset.note = note.toLowerCase(); // Переводим в нижний регистр для поиска
+            node.dataset.note = note.toLowerCase();
 
-            node.innerHTML = `<h3>${name}</h3><p>${note || "Нет улик"}</p>`;
+            node.innerHTML = `<h3>${name}</h3><p>${note || "Нет данных"}</p>`;
             board.appendChild(node);
             nodes.push(node);
 
-            document.getElementById('nameInput').value = '';
-            document.getElementById('noteInput').value = '';
+            document.getElementById('node-name').value = '';
+            document.getElementById('node-note').value = '';
 
             node.addEventListener('mousedown', (e) => {
                 activeNode = node;
@@ -124,65 +219,59 @@
             if (nodes.length > 1) createLine(nodes[nodes.length - 2], node);
         }
 
-        function createLine(node1, node2) {
+        function createLine(n1, n2) {
             const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            line.setAttribute('stroke', '#3b82f6');
+            line.setAttribute('stroke-width', '2');
+            line.setAttribute('stroke-dasharray', '5,5');
             svg.appendChild(line);
-            lines.push({ el: line, n1: node1, n2: node2 });
+            lines.push({ el: line, n1: n1, n2: n2 });
             updateLines();
         }
 
         function updateLines() {
-            lines.forEach(lineObj => {
-                const rect1 = lineObj.n1.getBoundingClientRect();
-                const rect2 = lineObj.n2.getBoundingClientRect();
-                lineObj.el.setAttribute('x1', rect1.left + rect1.width / 2);
-                lineObj.el.setAttribute('y1', rect1.top + rect1.height / 2);
-                lineObj.el.setAttribute('x2', rect2.left + rect2.width / 2);
-                lineObj.el.setAttribute('y2', rect2.top + rect2.height / 2);
+            lines.forEach(l => {
+                const r1 = l.n1.getBoundingClientRect();
+                const r2 = l.n2.getBoundingClientRect();
+                l.el.setAttribute('x1', r1.left + r1.width / 2);
+                l.el.setAttribute('y1', r1.top + r1.height / 2);
+                l.el.setAttribute('x2', r2.left + r2.width / 2);
+                l.el.setAttribute('y2', r2.top + r2.height / 2);
             });
         }
 
         document.addEventListener('mousemove', (e) => {
             if (!activeNode) return;
-            let newX = Math.max(0, Math.min(e.clientX - offsetX, window.innerWidth - activeNode.offsetWidth));
-            let newY = Math.max(0, Math.min(e.clientY - offsetY, window.innerHeight - activeNode.offsetHeight));
+            let newX = e.clientX - offsetX;
+            let newY = e.clientY - offsetY;
             activeNode.style.left = newX + 'px';
             activeNode.style.top = newY + 'px';
             updateLines();
         });
         document.addEventListener('mouseup', () => { activeNode = null; });
-        window.addEventListener('resize', updateLines);
 
-        // --- ЛОГИКА ИИ (ПОИСК СОВПАДЕНИЙ) ---
         function solveCrime() {
-            const crimeText = document.getElementById('crimeInput').value.toLowerCase();
-            
-            if (!crimeText) {
-                alert("Напиши, что случилось!");
+            const crime = document.getElementById('node-note').value.toLowerCase().trim();
+            if (!crime) {
+                // Если поле улики пустое, берем из чата
+                alert("Введите улику в поле 'Улика' чтобы ИИ начал поиск!");
                 return;
             }
 
             let suspect = null;
-
-            // Проходим по всем карточкам и ищем совпадения слов
-            nodes.forEach(node => {
-                const note = node.dataset.note;
-                // Если улика из дела встречается в заметке подозреваемого
-                if (note.includes(crimeText) && crimeText.length > 2) {
-                    suspect = node.dataset.name;
-                }
+            nodes.forEach(n => {
+                if (n.dataset.note.includes(crime)) suspect = n.dataset.name;
             });
 
-            const resultBox = document.getElementById('result-box');
-            const resultText = document.getElementById('result-text');
+            const modal = document.getElementById('result-modal');
+            const resText = document.getElementById('result-text');
 
             if (suspect) {
-                resultText.innerHTML = `Анализ улик завершен. Преступник — <strong>${suspect}</strong>!<br><br>Совпадение найдено по ключевому слову: "${crimeText}".`;
+                resText.innerHTML = `Подозреваемый: <b style="color:#3b82f6; font-size:18px;">${suspect}</b><br>Совпадение по улике: "${crime}"`;
             } else {
-                resultText.innerHTML = `Анализ улик завершен. Совпадений не найдено. Попробуй изменить формулировку или добавить больше улик к подозреваемым.`;
+                resText.innerHTML = `Совпадений по ключевому слову "${crime}" не найдено. Попробуйте другую улику.`;
             }
-
-            resultBox.style.display = 'block';
+            modal.style.display = 'block';
         }
     </script>
 </body>
