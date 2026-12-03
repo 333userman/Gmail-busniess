@@ -3,13 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Рик и Морти — Переход</title>
+    <title>Переход — iRecovery</title>
     
     <style>
         /* --- ПОДКЛЮЧАЕМ ВАШ ШРИФТ --- */
         @font-face {
             font-family: 'SuperWaffles';
-            /* ПРАВИЛЬНАЯ ССЫЛКА: Gmail-business (через i) */
             src: url('https://raw.githubusercontent.com/333userman/Gmail-business/main/Super%20Waffles.ttf') format('truetype');
             font-weight: normal;
             font-style: normal;
@@ -23,158 +22,171 @@
             height: 100vh;
             overflow: hidden;
             font-family: 'SuperWaffles', 'Comic Sans MS', cursive; 
-            background: linear-gradient(to bottom, #2b1055, #7597de, #ff8c42, #ffcc70);
+            /* Статичный фон (картинка с закатом) */
+            background: url('https://raw.githubusercontent.com/333userman/Gmail-business/main/IMG_4748.JPG') no-repeat center center;
+            background-size: cover;
             display: flex;
             flex-direction: column;
-            justify-content: flex-end;
+            justify-content: center;
             align-items: center;
             position: relative;
         }
 
-        /* --- ФОН: СОЛНЦЕ --- */
-        .sun {
+        /* Легкое затемнение самого фона, чтобы текст читался, но краски не терялись */
+        body::before {
+            content: '';
             position: absolute;
-            top: 35%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            background: radial-gradient(circle, #fff5b0, #ffb347, #ff6b6b);
-            box-shadow: 0 0 60px 20px rgba(255, 140, 66, 0.6);
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.15);
             z-index: 1;
         }
 
-        /* --- ФОН: ПАЛЬМЫ --- */
-        .palm {
-            position: absolute;
-            bottom: 30%;
-            width: 150px;
-            height: 300px;
-            z-index: 2;
-            opacity: 0.8;
-        }
-        .palm-left { left: 5%; transform: rotate(5deg); }
-        .palm-right { right: 5%; transform: rotate(-5deg); }
-
-        .palm::before {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            width: 15px;
-            height: 200px;
-            background: #1a0b2e;
-            transform: translateX(-50%);
-            border-radius: 10px;
-        }
-        .palm::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 50%;
-            width: 120px;
-            height: 120px;
-            background: #1a0b2e;
-            transform: translateX(-50%);
-            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-            border-radius: 50% 50% 0 0;
-        }
-
-        /* --- ПЕРСОНАЖИ (Картинки с GitHub) --- */
+        /* --- ПЕРСОНАЖИ --- */
         .characters-container {
             position: relative;
             z-index: 5;
-            margin-bottom: 20px;
-            animation: sway 3s ease-in-out infinite;
+            margin-bottom: 40px;
+            /* Плавное покачивание */
+            animation: sway 3.5s ease-in-out infinite;
+            transition: transform 0.4s ease;
         }
 
+        /* Остановка покачивания */
         .characters-container.stop-sway {
-            animation: none;
+            animation: none !important;
+            transform: translateY(0) scale(1) !important;
+            transition: all 0.5s ease;
         }
 
         @keyframes sway {
             0% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-15px) rotate(2deg); }
+            50% { transform: translateY(-12px) rotate(1.5deg); }
             100% { transform: translateY(0) rotate(0deg); }
         }
 
-        /* Стили для картинки Рика и Морти */
+        /* Картинка персонажей */
         .character-img {
-            height: 300px; 
+            height: 350px; 
             width: auto;
             border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-            border: 4px solid #fff;
+            /* Тонкая белая рамка вокруг картинки */
+            border: 3px solid rgba(255, 255, 255, 0.9);
             object-fit: contain;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
         }
 
         /* --- КНОПКА --- */
         .btn-container {
             z-index: 10;
-            margin-bottom: 40px;
+            position: relative;
+            margin-bottom: 50px;
         }
+        
+        /* Легкое свечение за кнопкой */
+        .btn-container::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 130%; height: 130%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 60%);
+            z-index: -1;
+            animation: pulseGlow 2s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.6; }
+            100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+        }
+
         .btn {
-            padding: 15px 60px;
-            font-size: 36px; 
+            padding: 15px 70px;
+            font-size: 40px; 
             font-family: 'SuperWaffles', 'Comic Sans MS', cursive; 
             color: #fff;
-            background: linear-gradient(45deg, #ff6b6b, #ff8c42);
+            /* Оранжево-красный градиент */
+            background: linear-gradient(45deg, #ff6b6b, #ff8c42, #ff6b6b);
+            background-size: 200% 200%;
             border: 4px solid #fff;
             border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-            transition: transform 0.3s, box-shadow 0.3s;
-            letter-spacing: 2px;
-        }
-        .btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
-        }
-        .btn:active {
-            transform: scale(0.95);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+            animation: btnGradient 3s ease infinite;
         }
 
-        /* Скрытый текст */
+        @keyframes btnGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .btn:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5), 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn:active {
+            transform: scale(0.95) translateY(2px);
+        }
+
+        .btn:disabled {
+            background: #888;
+            cursor: not-allowed;
+            animation: none;
+            box-shadow: none;
+            border-color: #aaa;
+        }
+
+        /* --- ПЛАШКА С ТЕКСТОМ (То самое "легкое белое печенье") --- */
         .hidden-text {
             position: fixed;
             top: 50%;
             left: 50%;
-            transform: translate(-50%, -50%);
+            transform: translate(-50%, -50%) scale(0.9);
             color: white;
-            font-size: 40px;
+            font-size: 42px;
             text-align: center;
-            text-shadow: 3px 3px 0 #333;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
             opacity: 0;
-            transition: opacity 0.5s ease;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             z-index: 100;
             pointer-events: none;
-            background: rgba(0,0,0,0.6);
-            padding: 30px 50px;
-            border-radius: 20px;
+            
+            /* Тот самый "эффект легкого печенья": очень прозрачный белый фон */
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px); /* Легкое размытие фона за плашкой */
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.4); /* Тонкая светящаяся рамка */
+            padding: 30px 60px;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3), inset 0 0 20px rgba(255,255,255,0.1);
             font-family: 'SuperWaffles', 'Comic Sans MS', cursive;
+            line-height: 1.3;
         }
+
         .hidden-text.show {
             opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
         }
     </style>
 </head>
 <body>
 
-    <div class="sun"></div>
-    <div class="palm palm-left"></div>
-    <div class="palm palm-right"></div>
-
-    <!-- Вставляем вашу картинку Рика и Морти (IMG_4749.JPG) -->
+    <!-- Персонажи -->
     <div class="characters-container" id="characters">
         <img src="https://raw.githubusercontent.com/333userman/Gmail-business/main/IMG_4749.JPG" alt="Рик и Морти" class="character-img">
     </div>
 
+    <!-- Кнопка -->
     <div class="btn-container">
         <button class="btn" id="goBtn">Перейти</button>
     </div>
 
-    <div class="hidden-text" id="hiddenText">Занятие закончилось!<br>Переходим...</div>
+    <!-- Легкая плашка с текстом -->
+    <div class="hidden-text" id="hiddenText">
+        Занятие закончилось!<br>Переходим...
+    </div>
 
     <script>
         const btn = document.getElementById('goBtn');
@@ -182,18 +194,20 @@
         const hiddenText = document.getElementById('hiddenText');
 
         btn.addEventListener('click', () => {
+            // Останавливаем персонажей
             characters.classList.add('stop-sway');
             
+            // Отключаем кнопку
             btn.disabled = true;
-            btn.style.opacity = '0.6';
-            btn.style.cursor = 'not-allowed';
             btn.textContent = 'Переход...';
 
+            // Показываем "легкую" плашку
             hiddenText.classList.add('show');
 
+            // Переход через 2 секунды
             setTimeout(() => {
                 window.location.href = 'https://irecovery.pro/';
-            }, 1500);
+            }, 2000);
         });
     </script>
 
