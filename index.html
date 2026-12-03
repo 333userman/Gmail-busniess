@@ -6,10 +6,11 @@
     <title>Переход — iRecovery</title>
     
     <style>
-        /* --- ПОДКЛЮЧАЕМ ВАШ ШРИФТ --- */
+        /* --- ШРИФТ --- */
         @font-face {
             font-family: 'SuperWaffles';
-            src: url('https://raw.githubusercontent.com/333userman/Gmail-business/main/Super%20Waffles.ttf') format('truetype');
+            /* Исправлено на busniess */
+            src: url('https://raw.githubusercontent.com/333userman/Gmail-busniess/main/Super%20Waffles.ttf') format('truetype');
             font-weight: normal;
             font-style: normal;
         }
@@ -22,8 +23,9 @@
             height: 100vh;
             overflow: hidden;
             font-family: 'SuperWaffles', 'Comic Sans MS', cursive; 
-            /* Статичный фон (картинка с закатом) */
-            background: url('https://raw.githubusercontent.com/333userman/Gmail-business/main/IMG_4748.JPG') no-repeat center center;
+            
+            /* Исправлено на busniess */
+            background: url('https://raw.githubusercontent.com/333userman/Gmail-busniess/main/IMG_4748.JPG') no-repeat center center;
             background-size: cover;
             display: flex;
             flex-direction: column;
@@ -32,7 +34,6 @@
             position: relative;
         }
 
-        /* Легкое затемнение самого фона, чтобы текст читался, но краски не терялись */
         body::before {
             content: '';
             position: absolute;
@@ -46,16 +47,13 @@
             position: relative;
             z-index: 5;
             margin-bottom: 40px;
-            /* Плавное покачивание */
             animation: sway 3.5s ease-in-out infinite;
             transition: transform 0.4s ease;
         }
 
-        /* Остановка покачивания */
         .characters-container.stop-sway {
             animation: none !important;
             transform: translateY(0) scale(1) !important;
-            transition: all 0.5s ease;
         }
 
         @keyframes sway {
@@ -64,15 +62,14 @@
             100% { transform: translateY(0) rotate(0deg); }
         }
 
-        /* Картинка персонажей */
         .character-img {
             height: 350px; 
             width: auto;
             border-radius: 20px;
-            /* Тонкая белая рамка вокруг картинки */
             border: 3px solid rgba(255, 255, 255, 0.9);
             object-fit: contain;
             box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            background: #fff;
         }
 
         /* --- КНОПКА --- */
@@ -81,30 +78,12 @@
             position: relative;
             margin-bottom: 50px;
         }
-        
-        /* Легкое свечение за кнопкой */
-        .btn-container::before {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            width: 130%; height: 130%;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 60%);
-            z-index: -1;
-            animation: pulseGlow 2s infinite alternate;
-        }
-
-        @keyframes pulseGlow {
-            0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.6; }
-            100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
-        }
 
         .btn {
             padding: 15px 70px;
             font-size: 40px; 
             font-family: 'SuperWaffles', 'Comic Sans MS', cursive; 
             color: #fff;
-            /* Оранжево-красный градиент */
             background: linear-gradient(45deg, #ff6b6b, #ff8c42, #ff6b6b);
             background-size: 200% 200%;
             border: 4px solid #fff;
@@ -138,7 +117,7 @@
             border-color: #aaa;
         }
 
-        /* --- ПЛАШКА С ТЕКСТОМ (То самое "легкое белое печенье") --- */
+        /* --- ПЛАШКА --- */
         .hidden-text {
             position: fixed;
             top: 50%;
@@ -152,12 +131,10 @@
             transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             z-index: 100;
             pointer-events: none;
-            
-            /* Тот самый "эффект легкого печенья": очень прозрачный белый фон */
             background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(8px); /* Легкое размытие фона за плашкой */
+            backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.4); /* Тонкая светящаяся рамка */
+            border: 1px solid rgba(255, 255, 255, 0.4);
             padding: 30px 60px;
             border-radius: 25px;
             box-shadow: 0 10px 40px rgba(0,0,0,0.3), inset 0 0 20px rgba(255,255,255,0.1);
@@ -173,17 +150,15 @@
 </head>
 <body>
 
-    <!-- Персонажи -->
     <div class="characters-container" id="characters">
-        <img src="https://raw.githubusercontent.com/333userman/Gmail-business/main/IMG_4749.JPG" alt="Рик и Морти" class="character-img">
+        <!-- Исправлено на busniess -->
+        <img src="https://raw.githubusercontent.com/333userman/Gmail-busniess/main/IMG_4749.JPG" alt="Рик и Морти" class="character-img">
     </div>
 
-    <!-- Кнопка -->
     <div class="btn-container">
         <button class="btn" id="goBtn">Перейти</button>
     </div>
 
-    <!-- Легкая плашка с текстом -->
     <div class="hidden-text" id="hiddenText">
         Занятие закончилось!<br>Переходим...
     </div>
@@ -194,17 +169,11 @@
         const hiddenText = document.getElementById('hiddenText');
 
         btn.addEventListener('click', () => {
-            // Останавливаем персонажей
             characters.classList.add('stop-sway');
-            
-            // Отключаем кнопку
             btn.disabled = true;
             btn.textContent = 'Переход...';
-
-            // Показываем "легкую" плашку
             hiddenText.classList.add('show');
 
-            // Переход через 2 секунды
             setTimeout(() => {
                 window.location.href = 'https://irecovery.pro/';
             }, 2000);
