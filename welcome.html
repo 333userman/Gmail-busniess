@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Вход — Доступ разрешен</title>
+    <title>Welcome — Access</title>
     
     <style>
         /* --- ПОДКЛЮЧАЕМ ВАШ ШРИФТ --- */
@@ -14,41 +14,38 @@
             font-style: normal;
         }
 
-        * { box-sizing: border-box; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         
         body {
-            margin: 0;
-            padding: 0;
             height: 100vh;
             overflow: hidden;
-            /* Чёрный фон с легким свечением */
+            /* Глубокий черный фон с легким свечением */
             background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%);
             display: flex;
-            flex-direction: column;
             justify-content: center;
             align-items: center;
-            position: relative;
             font-family: 'SuperWaffles', 'Comic Sans MS', cursive;
+            position: relative;
         }
 
-        /* Светящиеся круги на фоне */
+        /* --- КРАСИВЫЕ ФОНОВЫЕ ПЯТНА --- */
         .glow-circle {
             position: absolute;
             border-radius: 50%;
             filter: blur(80px);
             z-index: 1;
-            opacity: 0.5;
+            opacity: 0.4;
             animation: floatGlow 10s infinite alternate;
         }
-        .circle-1 { width: 300px; height: 300px; background: #ff6b6b; top: 10%; left: 20%; }
-        .circle-2 { width: 400px; height: 400px; background: #8a2be2; bottom: 10%; right: 15%; animation-delay: -5s; }
+        .circle-1 { width: 300px; height: 300px; background: #ff6b6b; top: 20%; left: 15%; }
+        .circle-2 { width: 400px; height: 400px; background: #8a2be2; bottom: 10%; right: 10%; animation-delay: -5s; }
 
         @keyframes floatGlow {
             0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(30px, -30px) scale(1.1); }
+            100% { transform: translate(40px, -40px) scale(1.1); }
         }
 
-        /* --- КОНТЕНТ --- */
+        /* --- ОСНОВНОЙ БЛОК (Стекло) --- */
         .content {
             position: relative;
             z-index: 10;
@@ -56,13 +53,14 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            
             background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             padding: 50px 70px;
-            border-radius: 30px;
+            border-radius: 35px;
             border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.8), inset 0 0 0 1px rgba(255,255,255,0.1);
             animation: fadeIn 1s ease;
         }
 
@@ -70,15 +68,14 @@
             color: #fff;
             font-size: 45px;
             margin-bottom: 10px;
-            margin-top: 0;
-            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.6), 2px 2px 0 #ff6b6b;
             letter-spacing: 2px;
         }
 
         p {
-            color: #ccc;
+            color: #aaa;
             font-size: 20px;
-            margin-bottom: 30px;
+            margin-bottom: 35px;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
@@ -95,18 +92,20 @@
             font-size: 24px;
             font-family: 'SuperWaffles', sans-serif;
             color: #fff;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.6);
             border: 2px solid rgba(255, 255, 255, 0.2);
             border-radius: 15px;
             outline: none;
             transition: all 0.3s;
             text-align: center;
             letter-spacing: 5px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.8);
         }
 
         input[type="password"]:focus {
             border-color: #ff8c42;
-            box-shadow: 0 0 20px rgba(255, 140, 66, 0.4);
+            box-shadow: 0 0 20px rgba(255, 140, 66, 0.5), inset 0 2px 5px rgba(0,0,0,0.8);
+            background: rgba(0, 0, 0, 0.8);
         }
 
         /* Анимация ошибки */
@@ -128,11 +127,10 @@
             bottom: -25px;
             width: 100%;
             text-align: center;
+            font-weight: bold;
         }
         
-        .error.show {
-            opacity: 1;
-        }
+        .error.show { opacity: 1; }
 
         /* --- КНОПКА --- */
         .btn {
@@ -145,7 +143,7 @@
             border: 3px solid rgba(255, 255, 255, 0.8);
             border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 0 20px rgba(255, 140, 66, 0.4);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
             transition: all 0.3s ease;
             animation: btnGradient 3s ease infinite;
         }
@@ -158,7 +156,7 @@
 
         .btn:hover {
             transform: scale(1.05) translateY(-3px);
-            box-shadow: 0 0 30px rgba(255, 140, 66, 0.8);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6), 0 0 30px rgba(255, 140, 66, 0.8);
         }
 
         .btn:active {
@@ -166,28 +164,28 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
     </style>
 </head>
 <body>
 
-    <!-- Светящиеся пятна -->
+    <!-- Фоновые пятна -->
     <div class="glow-circle circle-1"></div>
     <div class="glow-circle circle-2"></div>
 
-    <!-- Основной контент -->
+    <!-- Контент -->
     <div class="content" id="loginBox">
-        <h1>Секретный доступ</h1>
-        <p>Введите пароль, чтобы продолжить</p>
+        <h1>Welcome</h1>
+        <p>Enter password to continue</p>
         
         <div class="input-group">
             <input type="password" id="passwordInput" placeholder="••••••••" autocomplete="off">
-            <div class="error" id="errorMsg">Неверный пароль! Попробуйте еще раз.</div>
+            <div class="error" id="errorMsg">Wrong password. Try again.</div>
         </div>
 
-        <button class="btn" onclick="checkPassword()">Войти</button>
+        <button class="btn" onclick="checkPassword()">Login</button>
     </div>
 
     <script>
@@ -201,37 +199,31 @@
         const errorMsg = document.getElementById('errorMsg');
         const loginBox = document.getElementById('loginBox');
 
-        // Функция проверки пароля
         function checkPassword() {
             const enteredPassword = passwordInput.value;
 
             if (enteredPassword === CORRECT_PASSWORD) {
-                // Пароль верный
                 errorMsg.classList.remove('show');
-                
-                // Красивая анимация исчезновения
                 loginBox.style.transform = "scale(0.9)";
                 loginBox.style.opacity = "0";
                 
-                // Переход через 0.5 секунды
                 setTimeout(() => {
                     window.location.href = NEXT_PAGE_URL;
                 }, 500);
                 
             } else {
-                // Пароль неверный
                 errorMsg.classList.add('show');
                 passwordInput.style.borderColor = "#ff4d4d";
                 passwordInput.style.animation = "shake 0.4s ease";
                 
-                // Убираем анимацию тряски, чтобы можно было потрясти снова
                 setTimeout(() => {
                     passwordInput.style.animation = "";
+                    passwordInput.style.borderColor = "rgba(255, 255, 255, 0.2)";
                 }, 400);
             }
         }
 
-        // Позволяем войти по нажатию на клавишу Enter
+        // Вход по Enter
         passwordInput.addEventListener("keypress", function(event) {
             if (event.key === "Enter") {
                 event.preventDefault();
