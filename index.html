@@ -3,166 +3,186 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Доска детектива</title>
+    <title>Детектив ИИ</title>
     <style>
         body {
-            font-family: 'Courier New', Courier, monospace;
-            background-color: #2b2b2b;
-            color: #fff;
-            margin: 0;
-            padding: 20px;
-            background-image: url('https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2070&auto=format&fit=crop'); /* Фон пробковой доски */
-            background-size: cover;
+            margin: 0; overflow: hidden; background-color: #1a1a1a;
+            background-image: radial-gradient(circle, #333 1px, transparent 1px);
+            background-size: 20px 20px;
+            font-family: 'Courier New', Courier, monospace; color: #d4d4d4;
         }
 
-        h1 {
-            text-align: center;
-            text-shadow: 2px 2px 4px #000;
+        #web-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        line { stroke: #555; stroke-width: 2; stroke-dasharray: 5, 5; }
+
+        .node {
+            position: absolute; width: 200px; background-color: #2b2b2b;
+            border: 1px solid #444; border-radius: 8px; padding: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            cursor: grab; user-select: none; z-index: 10; transition: border-color 0.2s;
         }
-
-        .input-area {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 20px;
-            background: rgba(0, 0, 0, 0.7);
-            padding: 15px;
-            border-radius: 10px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
+        .node:active { cursor: grabbing; border-color: #d32f2f; }
+        .node::before {
+            content: ''; position: absolute; top: -6px; left: 50%;
+            transform: translateX(-50%); width: 12px; height: 12px;
+            background-color: #d32f2f; border-radius: 50%; box-shadow: 0 0 10px #d32f2f;
         }
+        .node h3 { margin: 0 0 10px 0; font-size: 16px; color: #fff; border-bottom: 1px dashed #555; padding-bottom: 5px; }
+        .node p { margin: 0; font-size: 13px; color: #aaa; }
 
-        input {
-            padding: 10px;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-        }
-
-        input[type="text"] { width: 40%; }
-        input[type="text"]#note { width: 40%; }
-
-        button {
-            padding: 10px 20px;
-            background-color: #d32f2f;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        button:hover { background-color: #b71c1c; }
-
-        .board {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            justify-content: center;
-        }
-
-        .card {
-            background-color: #fdf5e6; /* Цвет бумаги */
-            color: #333;
-            padding: 15px;
-            width: 250px;
-            border-radius: 5px;
-            box-shadow: 5px 5px 15px rgba(0,0,0,0.5);
-            position: relative;
-            transform: rotate(-1deg); /* Легкий наклон для реалистичности */
-            transition: transform 0.2s;
-        }
-
-        .card:nth-child(even) { transform: rotate(2deg); }
-
-        .card:hover {
-            transform: scale(1.05) rotate(0deg);
-            z-index: 10;
-        }
-
-        .card h3 {
-            margin-top: 0;
-            border-bottom: 2px solid #d32f2f;
-            padding-bottom: 5px;
-        }
-
-        .card p {
-            font-size: 14px;
-            line-height: 1.4;
-        }
-
-        /* Канцелярская кнопка */
-        .pin {
-            width: 15px;
-            height: 15px;
-            background-color: #d32f2f;
-            border-radius: 50%;
-            position: absolute;
-            top: 5px;
-            left: 50%;
-            transform: translateX(-50%);
-            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        /* Панель управления */
+        .controls {
+            position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+            background: rgba(0,0,0,0.9); padding: 15px; border-radius: 8px;
+            display: flex; flex-direction: column; gap: 10px; z-index: 100;
+            border: 1px solid #d32f2f; width: 90%; max-width: 600px;
         }
         
-        .delete-btn {
-            position: absolute;
-            bottom: 5px;
-            right: 5px;
-            background: #ccc;
-            color: #333;
-            border: none;
-            padding: 3px 8px;
-            font-size: 12px;
-            cursor: pointer;
-            border-radius: 3px;
+        .inputs-row { display: flex; gap: 10px; }
+        input {
+            background: #111; border: 1px solid #444; color: white;
+            padding: 8px; border-radius: 4px; font-family: inherit; width: 100%;
         }
+        button {
+            background: #d32f2f; color: white; border: none;
+            padding: 10px; border-radius: 4px; cursor: pointer; font-weight: bold;
+        }
+        button:hover { background: #b71c1c; }
+
+        /* Окно с результатом */
+        #result-box {
+            display: none; position: absolute; top: 20%; left: 50%;
+            transform: translateX(-50%); background: #222; border: 2px solid #d32f2f;
+            padding: 20px; border-radius: 10px; z-index: 1000; width: 80%; max-width: 400px;
+            text-align: center; box-shadow: 0 0 50px rgba(211, 47, 47, 0.5);
+        }
+        #result-box h2 { color: #d32f2f; margin-top: 0; }
+        #result-box p { font-size: 16px; color: #fff; }
+        #result-box button { margin-top: 15px; width: 100%; }
     </style>
 </head>
 <body>
 
-    <h1>🕵️‍♂️ Доска детектива: Кто разбил вазу?</h1>
+    <svg id="web-container"></svg>
+    <div id="board"></div>
 
-    <div class="input-area">
-        <input type="text" id="name" placeholder="Имя подозреваемого">
-        <input type="text" id="note" placeholder="Улика или заметка">
-        <button onclick="addCard()">Добавить</button>
+    <div class="controls">
+        <div class="inputs-row">
+            <input type="text" id="nameInput" placeholder="Имя подозреваемого">
+            <input type="text" id="noteInput" placeholder="Улика (например: мокрые руки)">
+            <button onclick="addNode()">Добавить</button>
+        </div>
+        <div class="inputs-row">
+            <input type="text" id="crimeInput" placeholder="Что случилось? (например: мокрые руки)">
+            <button onclick="solveCrime()">Начать расследование</button>
+        </div>
     </div>
 
-    <div class="board" id="board">
-        <!-- Сюда будут добавляться карточки -->
+    <!-- Окно с ответом -->
+    <div id="result-box">
+        <h2>Дело раскрыто!</h2>
+        <p id="result-text"></p>
+        <button onclick="document.getElementById('result-box').style.display='none'">Закрыть</button>
     </div>
 
     <script>
-        function addCard() {
-            const nameInput = document.getElementById('name');
-            const noteInput = document.getElementById('note');
-            const board = document.getElementById('board');
+        const board = document.getElementById('board');
+        const svg = document.getElementById('web-container');
+        let nodes = [];
+        let lines = [];
+        let activeNode = null, offsetX = 0, offsetY = 0;
 
-            const name = nameInput.value.trim();
-            const note = noteInput.value.trim();
+        function addNode() {
+            const name = document.getElementById('nameInput').value;
+            const note = document.getElementById('noteInput').value;
 
-            if (name === "") {
-                alert("Введите имя!");
+            if (!name) return;
+
+            const node = document.createElement('div');
+            node.className = 'node';
+            node.style.left = Math.random() * (window.innerWidth - 250) + 'px';
+            node.style.top = Math.random() * (window.innerHeight - 350) + 'px';
+            
+            // Сохраняем данные в атрибуты, чтобы ИИ мог их прочитать
+            node.dataset.name = name;
+            node.dataset.note = note.toLowerCase(); // Переводим в нижний регистр для поиска
+
+            node.innerHTML = `<h3>${name}</h3><p>${note || "Нет улик"}</p>`;
+            board.appendChild(node);
+            nodes.push(node);
+
+            document.getElementById('nameInput').value = '';
+            document.getElementById('noteInput').value = '';
+
+            node.addEventListener('mousedown', (e) => {
+                activeNode = node;
+                offsetX = e.clientX - node.getBoundingClientRect().left;
+                offsetY = e.clientY - node.getBoundingClientRect().top;
+                node.style.zIndex = 100;
+            });
+
+            if (nodes.length > 1) createLine(nodes[nodes.length - 2], node);
+        }
+
+        function createLine(node1, node2) {
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            svg.appendChild(line);
+            lines.push({ el: line, n1: node1, n2: node2 });
+            updateLines();
+        }
+
+        function updateLines() {
+            lines.forEach(lineObj => {
+                const rect1 = lineObj.n1.getBoundingClientRect();
+                const rect2 = lineObj.n2.getBoundingClientRect();
+                lineObj.el.setAttribute('x1', rect1.left + rect1.width / 2);
+                lineObj.el.setAttribute('y1', rect1.top + rect1.height / 2);
+                lineObj.el.setAttribute('x2', rect2.left + rect2.width / 2);
+                lineObj.el.setAttribute('y2', rect2.top + rect2.height / 2);
+            });
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            if (!activeNode) return;
+            let newX = Math.max(0, Math.min(e.clientX - offsetX, window.innerWidth - activeNode.offsetWidth));
+            let newY = Math.max(0, Math.min(e.clientY - offsetY, window.innerHeight - activeNode.offsetHeight));
+            activeNode.style.left = newX + 'px';
+            activeNode.style.top = newY + 'px';
+            updateLines();
+        });
+        document.addEventListener('mouseup', () => { activeNode = null; });
+        window.addEventListener('resize', updateLines);
+
+        // --- ЛОГИКА ИИ (ПОИСК СОВПАДЕНИЙ) ---
+        function solveCrime() {
+            const crimeText = document.getElementById('crimeInput').value.toLowerCase();
+            
+            if (!crimeText) {
+                alert("Напиши, что случилось!");
                 return;
             }
 
-            // Создаем карточку
-            const card = document.createElement('div');
-            card.className = 'card';
+            let suspect = null;
 
-            card.innerHTML = `
-                <div class="pin"></div>
-                <h3>${name}</h3>
-                <p>${note || "Заметок пока нет..."}</p>
-                <button class="delete-btn" onclick="this.parentElement.remove()">Удалить</button>
-            `;
+            // Проходим по всем карточкам и ищем совпадения слов
+            nodes.forEach(node => {
+                const note = node.dataset.note;
+                // Если улика из дела встречается в заметке подозреваемого
+                if (note.includes(crimeText) && crimeText.length > 2) {
+                    suspect = node.dataset.name;
+                }
+            });
 
-            board.appendChild(card);
+            const resultBox = document.getElementById('result-box');
+            const resultText = document.getElementById('result-text');
 
-            // Очищаем поля
-            nameInput.value = '';
-            noteInput.value = '';
+            if (suspect) {
+                resultText.innerHTML = `Анализ улик завершен. Преступник — <strong>${suspect}</strong>!<br><br>Совпадение найдено по ключевому слову: "${crimeText}".`;
+            } else {
+                resultText.innerHTML = `Анализ улик завершен. Совпадений не найдено. Попробуй изменить формулировку или добавить больше улик к подозреваемым.`;
+            }
+
+            resultBox.style.display = 'block';
         }
     </script>
 </body>
