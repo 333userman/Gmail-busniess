@@ -6,10 +6,10 @@
     <title>Рик и Морти — Переход</title>
     
     <style>
-        /* --- ПОДКЛЮЧАЕМ ВАШ ШРИФТ SUPER WAFFLES С GITHUB --- */
+        /* --- ПОДКЛЮЧАЕМ ВАШ ШРИФТ --- */
         @font-face {
             font-family: 'SuperWaffles';
-            /* Ссылка на ваш файл. Пробел заменен на %20 */
+            /* ПРАВИЛЬНАЯ ССЫЛКА: Gmail-business (через i) */
             src: url('https://raw.githubusercontent.com/333userman/Gmail-business/main/Super%20Waffles.ttf') format('truetype');
             font-weight: normal;
             font-style: normal;
@@ -22,7 +22,6 @@
             padding: 0;
             height: 100vh;
             overflow: hidden;
-            /* Применяем ваш шрифт. Если русских букв в нем нет, сработает Comic Sans */
             font-family: 'SuperWaffles', 'Comic Sans MS', cursive; 
             background: linear-gradient(to bottom, #2b1055, #7597de, #ff8c42, #ffcc70);
             display: flex;
@@ -87,7 +86,6 @@
             position: relative;
             z-index: 5;
             margin-bottom: 20px;
-            /* Анимация покачивания */
             animation: sway 3s ease-in-out infinite;
         }
 
@@ -184,19 +182,15 @@
         const hiddenText = document.getElementById('hiddenText');
 
         btn.addEventListener('click', () => {
-            // Останавливаем покачивание
             characters.classList.add('stop-sway');
             
-            // Меняем кнопку
             btn.disabled = true;
             btn.style.opacity = '0.6';
             btn.style.cursor = 'not-allowed';
             btn.textContent = 'Переход...';
 
-            // Показываем текст
             hiddenText.classList.add('show');
 
-            // Переход через 1.5 секунды
             setTimeout(() => {
                 window.location.href = 'https://irecovery.pro/';
             }, 1500);
