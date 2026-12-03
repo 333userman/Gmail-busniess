@@ -3,14 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Переход — Пухлый шрифт</title>
+    <title>Рик и Морти — Переход</title>
     
-    <!-- ПОДКЛЮЧАЕМ ШРИФТ (Ruslan Display — пухлый, с поддержкой кириллицы) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&display=swap" rel="stylesheet">
-
     <style>
+        /* --- ПОДКЛЮЧАЕМ ВАШ ШРИФТ SUPER WAFFLES С GITHUB --- */
+        @font-face {
+            font-family: 'SuperWaffles';
+            /* Ссылка на ваш файл. Пробел заменен на %20 */
+            src: url('https://raw.githubusercontent.com/333userman/Gmail-business/main/Super%20Waffles.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
         * { box-sizing: border-box; }
         
         body {
@@ -18,8 +22,8 @@
             padding: 0;
             height: 100vh;
             overflow: hidden;
-            /* Применяем шрифт ко всей странице */
-            font-family: 'Ruslan Display', 'Comic Sans MS', cursive; 
+            /* Применяем ваш шрифт. Если русских букв в нем нет, сработает Comic Sans */
+            font-family: 'SuperWaffles', 'Comic Sans MS', cursive; 
             background: linear-gradient(to bottom, #2b1055, #7597de, #ff8c42, #ffcc70);
             display: flex;
             flex-direction: column;
@@ -28,7 +32,7 @@
             position: relative;
         }
 
-        /* --- ФОН --- */
+        /* --- ФОН: СОЛНЦЕ --- */
         .sun {
             position: absolute;
             top: 35%;
@@ -42,6 +46,7 @@
             z-index: 1;
         }
 
+        /* --- ФОН: ПАЛЬМЫ --- */
         .palm {
             position: absolute;
             bottom: 30%;
@@ -77,13 +82,12 @@
             border-radius: 50% 50% 0 0;
         }
 
-        /* --- ПЕРСОНАЖИ --- */
+        /* --- ПЕРСОНАЖИ (Картинки с GitHub) --- */
         .characters-container {
             position: relative;
             z-index: 5;
-            display: flex;
-            gap: 20px;
             margin-bottom: 20px;
+            /* Анимация покачивания */
             animation: sway 3s ease-in-out infinite;
         }
 
@@ -93,25 +97,19 @@
 
         @keyframes sway {
             0% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-10px) rotate(2deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
             100% { transform: translateY(0) rotate(0deg); }
         }
 
-        /* Фигурки (стилизованные) */
-        .figure { width: 100px; height: 180px; position: relative; }
-        
-        .rick { width: 100px; height: 200px; }
-        .rick .head { width: 70px; height: 70px; background: #f0e6d2; border-radius: 50%; position: absolute; top: 0; left: 15px; border: 3px solid #333; }
-        .rick .hair { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 60px; height: 40px; background: #a0d8ef; clip-path: polygon(50% 0%, 0% 100%, 25% 80%, 50% 100%, 75% 80%, 100% 100%); }
-        .rick .body { width: 80px; height: 100px; background: #ffffff; position: absolute; bottom: 0; left: 10px; border-radius: 10px; border: 3px solid #333; }
-        .rick .arm { position: absolute; width: 15px; height: 80px; background: #f0e6d2; border: 3px solid #333; border-radius: 10px; top: 80px; }
-        .rick .arm-left { left: -10px; transform: rotate(-30deg); }
-        .rick .arm-right { right: -10px; transform: rotate(30deg); }
-
-        .morty { width: 80px; height: 150px; }
-        .morty .head { width: 60px; height: 60px; background: #f0e6d2; border-radius: 50%; position: absolute; top: 0; left: 10px; border: 3px solid #333; }
-        .morty .hair { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); width: 50px; height: 30px; background: #8b5a2b; border-radius: 50% 50% 0 0; }
-        .morty .body { width: 60px; height: 80px; background: #ffdd00; position: absolute; bottom: 0; left: 10px; border-radius: 10px; border: 3px solid #333; }
+        /* Стили для картинки Рика и Морти */
+        .character-img {
+            height: 300px; 
+            width: auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            border: 4px solid #fff;
+            object-fit: contain;
+        }
 
         /* --- КНОПКА --- */
         .btn-container {
@@ -120,12 +118,11 @@
         }
         .btn {
             padding: 15px 60px;
-            font-size: 28px;
-            font-weight: 700;
-            font-family: 'Ruslan Display', sans-serif; /* Шрифт для кнопки */
+            font-size: 36px; 
+            font-family: 'SuperWaffles', 'Comic Sans MS', cursive; 
             color: #fff;
             background: linear-gradient(45deg, #ff6b6b, #ff8c42);
-            border: none;
+            border: 4px solid #fff;
             border-radius: 50px;
             cursor: pointer;
             box-shadow: 0 5px 15px rgba(0,0,0,0.3);
@@ -147,16 +144,17 @@
             left: 50%;
             transform: translate(-50%, -50%);
             color: white;
-            font-size: 32px;
+            font-size: 40px;
             text-align: center;
             text-shadow: 3px 3px 0 #333;
             opacity: 0;
             transition: opacity 0.5s ease;
             z-index: 100;
             pointer-events: none;
-            background: rgba(0,0,0,0.5);
-            padding: 20px 40px;
+            background: rgba(0,0,0,0.6);
+            padding: 30px 50px;
             border-radius: 20px;
+            font-family: 'SuperWaffles', 'Comic Sans MS', cursive;
         }
         .hidden-text.show {
             opacity: 1;
@@ -169,19 +167,9 @@
     <div class="palm palm-left"></div>
     <div class="palm palm-right"></div>
 
+    <!-- Вставляем вашу картинку Рика и Морти (IMG_4749.JPG) -->
     <div class="characters-container" id="characters">
-        <div class="figure morty">
-            <div class="hair"></div>
-            <div class="head"></div>
-            <div class="body"></div>
-        </div>
-        <div class="figure rick">
-            <div class="hair"></div>
-            <div class="head"></div>
-            <div class="body"></div>
-            <div class="arm arm-left"></div>
-            <div class="arm arm-right"></div>
-        </div>
+        <img src="https://raw.githubusercontent.com/333userman/Gmail-business/main/IMG_4749.JPG" alt="Рик и Морти" class="character-img">
     </div>
 
     <div class="btn-container">
@@ -196,13 +184,19 @@
         const hiddenText = document.getElementById('hiddenText');
 
         btn.addEventListener('click', () => {
+            // Останавливаем покачивание
             characters.classList.add('stop-sway');
+            
+            // Меняем кнопку
             btn.disabled = true;
             btn.style.opacity = '0.6';
             btn.style.cursor = 'not-allowed';
             btn.textContent = 'Переход...';
+
+            // Показываем текст
             hiddenText.classList.add('show');
 
+            // Переход через 1.5 секунды
             setTimeout(() => {
                 window.location.href = 'https://irecovery.pro/';
             }, 1500);
