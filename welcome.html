@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — Доступ разрешен</title>
+    
+    <style>
+        /* --- ПОДКЛЮЧАЕМ ВАШ ШРИФТ --- */
+        @font-face {
+            font-family: 'SuperWaffles';
+            src: url('https://raw.githubusercontent.com/333userman/Gmail-busniess/main/Super%20Waffles.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        * { box-sizing: border-box; }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+            /* Чёрный фон с легким свечением */
+            background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            font-family: 'SuperWaffles', 'Comic Sans MS', cursive;
+        }
+
+        /* Светящиеся круги на фоне */
+        .glow-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 1;
+            opacity: 0.5;
+            animation: floatGlow 10s infinite alternate;
+        }
+        .circle-1 { width: 300px; height: 300px; background: #ff6b6b; top: 10%; left: 20%; }
+        .circle-2 { width: 400px; height: 400px; background: #8a2be2; bottom: 10%; right: 15%; animation-delay: -5s; }
+
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -30px) scale(1.1); }
+        }
+
+        /* --- КОНТЕНТ --- */
+        .content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 50px 70px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            animation: fadeIn 1s ease;
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 45px;
+            margin-bottom: 10px;
+            margin-top: 0;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            letter-spacing: 2px;
+        }
+
+        p {
+            color: #ccc;
+            font-size: 20px;
+            margin-bottom: 30px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Поле ввода */
+        .input-group {
+            position: relative;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        input[type="password"] {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 24px;
+            font-family: 'SuperWaffles', sans-serif;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            outline: none;
+            transition: all 0.3s;
+            text-align: center;
+            letter-spacing: 5px;
+        }
+
+        input[type="password"]:focus {
+            border-color: #ff8c42;
+            box-shadow: 0 0 20px rgba(255, 140, 66, 0.4);
+        }
+
+        /* Анимация ошибки */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+        }
+
+        .error {
+            color: #ff4d4d;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 16px;
+            margin-top: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            position: absolute;
+            bottom: -25px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .error.show {
+            opacity: 1;
+        }
+
+        /* --- КНОПКА --- */
+        .btn {
+            padding: 15px 60px;
+            font-size: 32px; 
+            font-family: 'SuperWaffles', 'Comic Sans MS', cursive; 
+            color: #fff;
+            background: linear-gradient(45deg, #ff6b6b, #ff8c42, #ff6b6b);
+            background-size: 200% 200%;
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 140, 66, 0.4);
+            transition: all 0.3s ease;
+            animation: btnGradient 3s ease infinite;
+        }
+
+        @keyframes btnGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .btn:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 0 30px rgba(255, 140, 66, 0.8);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Светящиеся пятна -->
+    <div class="glow-circle circle-1"></div>
+    <div class="glow-circle circle-2"></div>
+
+    <!-- Основной контент -->
+    <div class="content" id="loginBox">
+        <h1>Секретный доступ</h1>
+        <p>Введите пароль, чтобы продолжить</p>
+        
+        <div class="input-group">
+            <input type="password" id="passwordInput" placeholder="••••••••" autocomplete="off">
+            <div class="error" id="errorMsg">Неверный пароль! Попробуйте еще раз.</div>
+        </div>
+
+        <button class="btn" onclick="checkPassword()">Войти</button>
+    </div>
+
+    <script>
+        // ВАШ ПАРОЛЬ
+        const CORRECT_PASSWORD = "Ai!2iw";
+        
+        // ССЫЛКА НА САЙТ С РИКОМ И МОРТИ
+        const NEXT_PAGE_URL = "https://333userman.github.io/Gmail-busniess/";
+
+        const passwordInput = document.getElementById('passwordInput');
+        const errorMsg = document.getElementById('errorMsg');
+        const loginBox = document.getElementById('loginBox');
+
+        // Функция проверки пароля
+        function checkPassword() {
+            const enteredPassword = passwordInput.value;
+
+            if (enteredPassword === CORRECT_PASSWORD) {
+                // Пароль верный
+                errorMsg.classList.remove('show');
+                
+                // Красивая анимация исчезновения
+                loginBox.style.transform = "scale(0.9)";
+                loginBox.style.opacity = "0";
+                
+                // Переход через 0.5 секунды
+                setTimeout(() => {
+                    window.location.href = NEXT_PAGE_URL;
+                }, 500);
+                
+            } else {
+                // Пароль неверный
+                errorMsg.classList.add('show');
+                passwordInput.style.borderColor = "#ff4d4d";
+                passwordInput.style.animation = "shake 0.4s ease";
+                
+                // Убираем анимацию тряски, чтобы можно было потрясти снова
+                setTimeout(() => {
+                    passwordInput.style.animation = "";
+                }, 400);
+            }
+        }
+
+        // Позволяем войти по нажатию на клавишу Enter
+        passwordInput.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                checkPassword();
+            }
+        });
+    </script>
+
+</body>
+</html>
