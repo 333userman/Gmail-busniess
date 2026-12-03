@@ -3,95 +3,160 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Переход — iRecovery</title>
+    <title>Загрузка...</title>
     
     <style>
-        /* --- ШРИФТ --- */
+        /* --- ПОДКЛЮЧАЕМ ВАШ ШРИФТ --- */
         @font-face {
             font-family: 'SuperWaffles';
-            /* Исправлено на busniess */
             src: url('https://raw.githubusercontent.com/333userman/Gmail-busniess/main/Super%20Waffles.ttf') format('truetype');
             font-weight: normal;
             font-style: normal;
         }
 
-        * { box-sizing: border-box; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         
         body {
-            margin: 0;
-            padding: 0;
             height: 100vh;
             overflow: hidden;
-            font-family: 'SuperWaffles', 'Comic Sans MS', cursive; 
-            
-            /* Исправлено на busniess */
-            background: url('https://raw.githubusercontent.com/333userman/Gmail-busniess/main/IMG_4748.JPG') no-repeat center center;
-            background-size: cover;
+            background-color: #000;
+            font-family: 'SuperWaffles', 'Comic Sans MS', cursive;
             display: flex;
-            flex-direction: column;
             justify-content: center;
             align-items: center;
             position: relative;
         }
 
-        body::before {
-            content: '';
+        /* --- ФОН ЗАКАТА (с эффектом зума) --- */
+        .bg-sunset {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.15);
+            background: url('https://raw.githubusercontent.com/333userman/Gmail-busniess/main/IMG_4748.JPG') no-repeat center center;
+            background-size: cover;
             z-index: 1;
+            /* Эффект приближения */
+            animation: zoomBg 4s ease-in forwards;
         }
 
-        /* --- ПЕРСОНАЖИ --- */
-        .characters-container {
+        @keyframes zoomBg {
+            0% { transform: scale(1); opacity: 1; }
+            70% { transform: scale(1.5); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; } /* Исчезает */
+        }
+
+        /* --- ЗАТЕМНЕНИЕ (Черный экран) --- */
+        .black-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            z-index: 2;
+            opacity: 0;
+            animation: fadeToBlack 4s ease-in forwards;
+        }
+
+        @keyframes fadeToBlack {
+            0% { opacity: 0; }
+            60% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        /* --- КОНТЕНТ (Текст и иконки) --- */
+        .content-container {
             position: relative;
             z-index: 5;
-            margin-bottom: 40px;
-            animation: sway 3.5s ease-in-out infinite;
-            transition: transform 0.4s ease;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0; /* Изначально скрыто */
+            animation: showContent 1s ease 3.5s forwards; /* Появляется через 3.5 сек */
         }
 
-        .characters-container.stop-sway {
-            animation: none !important;
-            transform: translateY(0) scale(1) !important;
+        @keyframes showContent {
+            to { opacity: 1; }
         }
 
-        @keyframes sway {
-            0% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-12px) rotate(1.5deg); }
-            100% { transform: translateY(0) rotate(0deg); }
+        /* Текст */
+        h1 {
+            color: #fff;
+            font-size: 50px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5), 2px 2px 0 #ff6b6b;
+            letter-spacing: 2px;
+            text-align: center;
+            line-height: 1.2;
         }
 
-        .character-img {
-            height: 350px; 
-            width: auto;
+        p {
+            color: #ccc;
+            font-size: 24px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin-bottom: 50px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+        }
+
+        /* --- ИКОНКИ (Вылетают по очереди) --- */
+        .icons-row {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 800px;
+        }
+
+        .icon-box {
+            width: 90px;
+            height: 90px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
             border-radius: 20px;
-            border: 3px solid rgba(255, 255, 255, 0.9);
-            object-fit: contain;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
-            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            color: white;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            
+            /* Анимация вылета */
+            opacity: 0;
+            transform: translateY(30px) scale(0.8);
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Задержки для иконок (появляются после текста, примерно через 4.5 сек) */
+        .icon-box:nth-child(1) { animation-delay: 4.5s; color: #FFDD2D; } /* Т-Банк */
+        .icon-box:nth-child(2) { animation-delay: 4.7s; color: #21A038; } /* СберКидс */
+        .icon-box:nth-child(3) { animation-delay: 4.9s; color: #0077FF; } /* VK */
+        .icon-box:nth-child(4) { animation-delay: 5.1s; color: #26A5E4; } /* Telegram */
+        .icon-box:nth-child(5) { animation-delay: 5.3s; color: #ff6b6b; } /* Дополнительно */
+        .icon-box:nth-child(6) { animation-delay: 5.5s; color: #fff; } /* Дополнительно */
+
+        @keyframes popIn {
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         /* --- КНОПКА --- */
-        .btn-container {
-            z-index: 10;
-            position: relative;
-            margin-bottom: 50px;
-        }
-
         .btn {
-            padding: 15px 70px;
-            font-size: 40px; 
+            padding: 15px 60px;
+            font-size: 32px; 
             font-family: 'SuperWaffles', 'Comic Sans MS', cursive; 
             color: #fff;
             background: linear-gradient(45deg, #ff6b6b, #ff8c42, #ff6b6b);
             background-size: 200% 200%;
-            border: 4px solid #fff;
+            border: 3px solid rgba(255, 255, 255, 0.9);
             border-radius: 50px;
             cursor: pointer;
             box-shadow: 0 10px 25px rgba(0,0,0,0.4);
             transition: all 0.3s ease;
             animation: btnGradient 3s ease infinite;
+            
+            /* Изначально скрыта */
+            opacity: 0;
+            transform: translateY(20px);
+            animation: showContent 1s ease 6s forwards, btnGradient 3s ease infinite; 
         }
 
         @keyframes btnGradient {
@@ -102,83 +167,59 @@
 
         .btn:hover {
             transform: scale(1.05) translateY(-3px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.5), 0 0 20px rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5), 0 0 30px rgba(255, 140, 66, 0.8);
         }
 
-        .btn:active {
-            transform: scale(0.95) translateY(2px);
-        }
-
-        .btn:disabled {
-            background: #888;
-            cursor: not-allowed;
-            animation: none;
-            box-shadow: none;
-            border-color: #aaa;
-        }
-
-        /* --- ПЛАШКА --- */
-        .hidden-text {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(0.9);
-            color: white;
-            font-size: 42px;
-            text-align: center;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
-            opacity: 0;
-            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            z-index: 100;
-            pointer-events: none;
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            padding: 30px 60px;
-            border-radius: 25px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.3), inset 0 0 20px rgba(255,255,255,0.1);
-            font-family: 'SuperWaffles', 'Comic Sans MS', cursive;
-            line-height: 1.3;
-        }
-
-        .hidden-text.show {
-            opacity: 1;
-            transform: translate(-50%, -50%) scale(1);
-        }
     </style>
 </head>
 <body>
 
-    <div class="characters-container" id="characters">
-        <!-- Исправлено на busniess -->
-        <img src="https://raw.githubusercontent.com/333userman/Gmail-busniess/main/IMG_4749.JPG" alt="Рик и Морти" class="character-img">
+    <!-- Фон с зумом -->
+    <div class="bg-sunset"></div>
+    
+    <!-- Затемнение -->
+    <div class="black-overlay"></div>
+
+    <!-- Основной контент -->
+    <div class="content-container">
+        
+        <!-- Текст -->
+        <h1>Устал искать<br>удаленные приложения?</h1>
+        <p>Контакт...</p>
+
+        <!-- Иконки -->
+        <div class="icons-row">
+            <!-- Т-Банк (Щит) -->
+            <div class="icon-box">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 14.5h-2v-5h2v5zm0-7h-2v-2h2v2zm4 7h-2v-5h2v5zm0-7h-2v-2h2v2z"/></svg>
+            </div>
+            <!-- СберКидс (Галочка) -->
+            <div class="icon-box">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            <!-- VK -->
+            <div class="icon-box">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="currentColor"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.576-1.496c.588-.19 1.344 1.262 2.146 1.82.606.422 1.066.33 1.066.33l2.142-.03s1.12-.07.588-.95c-.044-.07-.308-.66-1.586-1.87-1.336-1.264-1.156-1.06.452-3.246.98-1.33 1.372-2.14 1.25-2.487-.117-.33-.838-.243-.838-.243l-2.41.015s-.178-.025-.31.055c-.13.078-.213.26-.213.26s-.38 1.03-.888 1.906c-1.07 1.87-1.5 1.97-1.675 1.853-.407-.267-.305-1.075-.305-1.648 0-1.794.266-2.542-.52-2.737-.262-.065-.454-.107-1.122-.114-.858-.01-1.583.003-1.994.208-.273.137-.484.44-.356.458.16.022.522.1.714.366.248.34.238 1.104.238 1.104s.144 2.11-.336 2.372c-.328.18-.78-.188-1.748-1.87-.497-.878-.873-1.85-.873-1.85s-.073-.18-.203-.276c-.158-.116-.378-.153-.378-.153l-2.29.015s-.345.01-.472.162c-.113.136-.008.416-.008.416s1.795 4.264 3.825 6.415c1.86 1.968 3.974 1.838 3.974 1.838h.956z"/></svg>
+            </div>
+            <!-- Telegram -->
+            <div class="icon-box">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="currentColor"><path d="M9.04 15.47l-.37 5.22c.53 0 .76-.23 1.04-.5l2.5-2.4 5.18 3.8c.95.52 1.63.25 1.87-.88l3.4-15.9c.3-1.38-.5-1.92-1.42-1.58L1.6 9.84C.25 10.37.27 11.14 1.36 11.47l5.1 1.6L18.3 5.9c.56-.37 1.07-.16.65.21l-9.91 9.36z"/></svg>
+            </div>
+            <!-- Дополнительная иконка (Замок) -->
+            <div class="icon-box">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+            </div>
+            <!-- Дополнительная иконка (Звезда) -->
+            <div class="icon-box">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            </div>
+        </div>
+
+        <!-- Кнопка -->
+        <button class="btn" onclick="window.location.href='https://333userman.github.io/Gmail-busniess/password.html'">
+            Войти
+        </button>
     </div>
-
-    <div class="btn-container">
-        <button class="btn" id="goBtn">Перейти</button>
-    </div>
-
-    <div class="hidden-text" id="hiddenText">
-        Занятие закончилось!<br>Переходим...
-    </div>
-
-    <script>
-        const btn = document.getElementById('goBtn');
-        const characters = document.getElementById('characters');
-        const hiddenText = document.getElementById('hiddenText');
-
-        btn.addEventListener('click', () => {
-            characters.classList.add('stop-sway');
-            btn.disabled = true;
-            btn.textContent = 'Переход...';
-            hiddenText.classList.add('show');
-
-            setTimeout(() => {
-                window.location.href = 'https://irecovery.pro/';
-            }, 2000);
-        });
-    </script>
 
 </body>
 </html>
