@@ -1,34 +1,21 @@
-# AppVault
+# AppVault — исправленная сборка
 
-Демо-каталог приложений на FastAPI для Render.
+## Что исправлено
+Render ранее использовал Python 3.14. Для закреплённых версий `pydantic-core` pip пытался собирать Rust-пакет из исходников и падал на read-only Cargo cache. Файл `.python-version` закрепляет Python 3.12.8, для которого доступно готовое колесо зависимости.
 
-## Файлы проекта
+## Загрузка
+Загрузите ВСЕ файлы из архива в корень GitHub-репозитория, включая скрытый `.python-version`. Затем Render → Manual Deploy → Deploy latest commit.
 
-- `server.py` — API и веб-сервер.
-- `config.py` — настройки, включая `DB_PATH` (исправляет ошибку `No module named 'config'`).
-- `index.html` — интерфейс каталога.
-- `requirements.txt` — Python-зависимости.
-- `render.yaml` — настройки Render.
+Build Command:
+`pip install -r requirements.txt`
 
-## Деплой на Render
+Start Command:
+`uvicorn server:app --host 0.0.0.0 --port $PORT`
 
-1. Распакуйте архив.
-2. Загрузите **все файлы из этой папки** в корень GitHub-репозитория.
-3. В Render выберите New → Web Service и подключите репозиторий.
-4. Укажите:
-   - Runtime: Python
-   - Build Command: `pip install -r requirements.txt`
-   - Start Command: `uvicorn server:app --host 0.0.0.0 --port $PORT`
-   - Health Check Path: `/api/health`
-5. Создайте Web Service.
+Health Check:
+`/api/health`
 
-Проверка: откройте `https://ВАШ-СЕРВИС.onrender.com/api/health`.
-Ожидаемый ответ содержит `"ok": true`.
+Проверка:
+`https://ВАШ-СЕРВИС.onrender.com/api/health` — ожидается `{"ok":true,...}`.
 
-## Важно
-
-Кнопка «Открыть App Store» ведёт на официальную страницу приложения. Запрос установки в этом демо только сохраняется в SQLite и **не устанавливает приложение** и не добавляет его в историю покупок Apple ID.
-
-Не добавляйте на сайт поля для пароля Apple ID, SMS-кода, 2FA-кода или сессионных cookies. Sign in with Apple — отдельный официальный OAuth-вход в ваш сервис; он не открывает историю покупок App Store и не даёт серверу права устанавливать приложения от имени пользователя.
-
-На бесплатном Render файловая система может быть временной, поэтому SQLite-файл может исчезнуть при перезапуске/переразмещении. Для постоянного хранения подключите поддерживаемую постоянную базу данных.
+Важно: каталог ведёт на App Store. Backend не устанавливает приложения от имени Apple ID и не принимает пароль или коды подтверждения. Бесплатная файловая система Render может быть временной.
